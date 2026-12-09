@@ -1,0 +1,28 @@
+# 1. Python 缓存文件
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 2. 虚拟环境 / Conda 环境
+.venv/
+venv/
+env/
+miniforge3/
+
+# 3. Jupyter Notebook 检查点（如果你用的话）
+.ipynb_checkpoints/
+
+# 4. 数据集和模型文件（重点！）
+# 假设你的数据放在 data 或 datasets 文件夹，模型权重是 .pth 或 .pt
+data/
+datasets/
+*.pth
+*.pt
+*.ckpt
+
+# 5. 日志和临时文件
+*.log
+.DS_Store
+
+# 测试
+test.py

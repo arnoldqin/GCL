@@ -14,8 +14,7 @@ miniforge3/
 
 # 4. 数据集和模型文件（重点！）
 # 假设你的数据放在 data 或 datasets 文件夹，模型权重是 .pth 或 .pt
-data/
-datasets/
+data/data.raw/
 *.pth
 *.pt
 *.ckpt

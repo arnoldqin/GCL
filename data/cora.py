@@ -9,7 +9,7 @@ from .preprocessing import normalize_features, normalize_adj, build_masks
 
 @register_dataset("cora")
 def load_cora(root="./data_raw", normalize_feat=True,
-              seed=42, split=(140, 500, 1000)):
+              seed=42, split=(140, 500, 1000), symmetric=True):
     """
     读取 Planetoid 格式：cora.content / cora.cites
     返回 GraphData。
@@ -51,19 +51,26 @@ def load_cora(root="./data_raw", normalize_feat=True,
     adj = sp.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)),
                         shape=(N, N))
 
+    # 对称化 + 二值化：把"引用方向"变成无向图，去掉重复边权重
+    if symmetric:
+        adj = adj + adj.T
+    adj.data[:] = 1.0
+
+    # ---- 转 PyG edge_index（不再做 normalize_adj）----
+    edge_index = adj_to_edge_index(adj)
+    
     # ---- 预处理 ----
     if normalize_feat:
         feat_tensor = normalize_features(features)
     else:
         feat_tensor = torch.FloatTensor(features)
-    adj = normalize_adj(adj)
-
+    
     # ---- mask ----
     idx_train, idx_val, idx_test = build_masks(N, *split, seed=seed)
 
     return GraphData(
         features=feat_tensor,
-        adj=adj,
+        edge_index=edge_index,
         labels=labels,
         idx_train=idx_train,
         idx_val=idx_val,

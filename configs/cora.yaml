@@ -7,8 +7,8 @@ split: [140, 500, 1000]            # train / val / test 节点数
 # ===== 模型 =====
 model:
   encoder: gcn                     # 以后可能有 gat / sage
-  hidden_dim: 512
-  out_dim: 512                     # 对比表示维度（encoder 输出）
+  hidden_dim: [512,256]
+  out_dim: 256                     # 对比表示维度（encoder 输出）
   num_layers: 2
   dropout: 0.5
   batchnorm: true

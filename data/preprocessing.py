@@ -26,3 +26,10 @@ def build_masks(num_nodes, num_train, num_val, num_test, seed=42):
     idx_test  = torch.LongTensor(perm[num_train + num_val:
                                      num_train + num_val + num_test])
     return idx_train, idx_val, idx_test
+
+def adj_to_edge_index(adj: sp.spmatrix) -> torch.Tensor:
+    """scipy sparse 邻接 → PyG 的 edge_index [2, E]（LongTensor）。"""
+    coo = adj.tocoo()
+    row = torch.from_numpy(coo.row.astype("int64"))
+    col = torch.from_numpy(coo.col.astype("int64"))
+    return torch.stack([row, col], dim=0)

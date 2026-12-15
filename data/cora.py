@@ -8,14 +8,14 @@ from .registry import register_dataset
 from .preprocessing import normalize_features, normalize_adj, build_masks
 
 @register_dataset("cora")
-def load_cora(root="./data_raw/cora", normalize_feat=True,
+def load_cora(root="./data_raw", normalize_feat=True,
               seed=42, split=(140, 500, 1000)):
     """
     读取 Planetoid 格式：cora.content / cora.cites
     返回 GraphData。
     """
-    names_path  = os.path.join(root, "cora.content")
-    cites_path  = os.path.join(root, "cora.cites")
+    names_path  = os.path.join(root, "cora","cora.content")
+    cites_path  = os.path.join(root,  "cora","cora.cites")
 
     # ---- 读节点特征 + 标签 ----
     idx_features, features, labels_raw = [], [], []

@@ -9,7 +9,7 @@ def register_dataset(name):
         return fn
     return wrapper
 
-def get_dataset(name, root="./data_raw", **kwargs):
+def get_dataset(name, **kwargs):
     """
     统一入口。main.py 只调这个。
     kwargs 透传给具体 loader（如 normalize、seed 等）。
@@ -18,4 +18,4 @@ def get_dataset(name, root="./data_raw", **kwargs):
         raise KeyError(
             f"未知数据集 '{name}'，已注册: {list(DATASET_REGISTRY)}"
         )
-    return DATASET_REGISTRY[name](root=root, **kwargs)
+    return DATASET_REGISTRY[name](**kwargs)

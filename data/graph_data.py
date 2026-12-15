@@ -16,6 +16,6 @@ class GraphData:
     def num_nodes(self):
         return self.features.shape[0]
 
-    @property：
+    @property
     def num_features(self):
         return self.features.shape[1]

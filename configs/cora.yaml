@@ -1,0 +1,47 @@
+# ===== 数据 =====
+dataset: cora
+data_root: ./data_raw              # 根目录；loader 内部拼 root/<dataset>/
+normalize_feat: true
+split: [140, 500, 1000]            # train / val / test 节点数
+
+# ===== 模型 =====
+model:
+  encoder: gcn                     # 以后可能有 gat / sage
+  hidden_dim: 512
+  out_dim: 512                     # 对比表示维度（encoder 输出）
+  num_layers: 2
+  dropout: 0.5
+  batchnorm: true
+
+# ===== 投影头（对比学习特有）=====
+projection:
+  hidden_dim: 512
+  out_dim: 128                     # 对比空间维度
+
+# ===== 图增强 =====
+augment:
+  edge_drop_rate: 0.2              # 随机删边比例
+  feat_mask_rate: 0.2              # 随机 mask 特征比例
+  # subgraph_ratio: 0.8            # 以后加子图采样时启用
+  two_views: true                  # 是否生成两个 view
+
+# ===== 损失 =====
+loss:
+  name: info_nce                   # 以后可能有 barlow / byol
+  temperature: 0.5
+
+# ===== 训练 =====
+train:
+  epochs: 200
+  lr: 0.001
+  weight_decay: 1.0e-5
+  seed: 42
+  device: cuda                     # 没有 GPU 就改成 cpu
+  log_interval: 10                 # 每多少 epoch 打印一次
+  eval_interval: 20                # 每多少 epoch 评估一次
+
+# ===== 输出 =====
+output:
+  log_dir: ./logs
+  ckpt_dir: ./checkpoints
+  run_name: citeseer_gcn_graphcl   # 日志/权重子目录名
